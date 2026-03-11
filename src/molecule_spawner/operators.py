@@ -3,8 +3,8 @@ import bpy
 from . import utils
 
 
-class BLENDERHELPER_OT_load_smiles(bpy.types.Operator):
-    bl_idname = "blenderhelper.load_smiles"
+class MOLECULE_SPAWNER_OT_load_smiles(bpy.types.Operator):
+    bl_idname = "molecule_spawner.load_smiles"
     bl_label = "Load from SMILES"
     bl_description = "Convert SMILES string to 3D molecule structure"
     bl_options = {"REGISTER", "UNDO"}
@@ -34,8 +34,8 @@ class BLENDERHELPER_OT_load_smiles(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class BLENDERHELPER_OT_load_multiple_smiles(bpy.types.Operator):
-    bl_idname = "blenderhelper.load_multiple_smiles"
+class MOLECULE_SPAWNER_OT_load_multiple_smiles(bpy.types.Operator):
+    bl_idname = "molecule_spawner.load_multiple_smiles"
     bl_label = "Load N Molecules"
     bl_description = "Create multiple copies with random displacements"
     bl_options = {"REGISTER", "UNDO"}
@@ -87,8 +87,8 @@ class BLENDERHELPER_OT_load_multiple_smiles(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class BLENDERHELPER_OT_md_trajectory(bpy.types.Operator):
-    bl_idname = "blenderhelper.md_trajectory"
+class MOLECULE_SPAWNER_OT_md_trajectory(bpy.types.Operator):
+    bl_idname = "molecule_spawner.md_trajectory"
     bl_label = "Thermal Trajectory"
     bl_description = "Create animated thermal vibration trajectory"
     bl_options = {"REGISTER", "UNDO"}
@@ -136,8 +136,8 @@ class BLENDERHELPER_OT_md_trajectory(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class BLENDERHELPER_OT_create_metaballs_all(bpy.types.Operator):
-    bl_idname = "blenderhelper.create_metaballs_all"
+class MOLECULE_SPAWNER_OT_create_metaballs_all(bpy.types.Operator):
+    bl_idname = "molecule_spawner.create_metaballs_all"
     bl_label = "Create Metaballs for All Atoms"
     bl_description = "Create one shared metaball for all atoms in the scene"
     bl_options = {"REGISTER", "UNDO"}
@@ -221,8 +221,8 @@ class BLENDERHELPER_OT_create_metaballs_all(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class BLENDERHELPER_OT_spawn_surfactants(bpy.types.Operator):
-    bl_idname = "blenderhelper.spawn_surfactants"
+class MOLECULE_SPAWNER_OT_spawn_surfactants(bpy.types.Operator):
+    bl_idname = "molecule_spawner.spawn_surfactants"
     bl_label = "Spawn All Surfactants"
     bl_description = "Spawn one instance of each surfactant for selected tail"
     bl_options = {"REGISTER", "UNDO"}
@@ -326,8 +326,8 @@ class BLENDERHELPER_OT_spawn_surfactants(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class BLENDERHELPER_OT_load_xyz(bpy.types.Operator):
-    bl_idname = "blenderhelper.load_xyz"
+class MOLECULE_SPAWNER_OT_load_xyz(bpy.types.Operator):
+    bl_idname = "molecule_spawner.load_xyz"
     bl_label = "Load XYZ File"
     bl_description = "Load single or multiframe XYZ file with trajectory animation"
     bl_options = {"REGISTER", "UNDO"}

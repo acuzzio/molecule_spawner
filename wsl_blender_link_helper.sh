@@ -18,7 +18,8 @@ echo -e "Detected Windows username: ${GREEN}${WIN_USER}${NC}"
 
 # Get current directory
 CURRENT_DIR=$(pwd)
-SOURCE_DIR="${CURRENT_DIR}/src/blenderhelper"
+SOURCE_DIR="${CURRENT_DIR}/src/molecule_spawner"
+ADDON_NAME="molecule_spawner"
 
 # Check if source directory exists
 if [ ! -d "$SOURCE_DIR" ]; then
@@ -38,27 +39,27 @@ echo -e "${YELLOW}Creating addons directory if needed...${NC}"
 mkdir -p "$BLENDER_ADDONS_WSL"
 
 # Remove existing symlink if it exists
-if [ -L "${BLENDER_ADDONS_WSL}/blenderhelper" ] || [ -e "${BLENDER_ADDONS_WSL}/blenderhelper" ]; then
-    echo -e "${YELLOW}Removing existing blenderhelper link/directory...${NC}"
-    powershell.exe -Command "Remove-Item -Path '${BLENDER_ADDONS_WIN}\\blenderhelper' -Force -Recurse -ErrorAction SilentlyContinue" 2>/dev/null || true
+if [ -L "${BLENDER_ADDONS_WSL}/${ADDON_NAME}" ] || [ -e "${BLENDER_ADDONS_WSL}/${ADDON_NAME}" ]; then
+    echo -e "${YELLOW}Removing existing ${ADDON_NAME} link/directory...${NC}"
+    powershell.exe -Command "Remove-Item -Path '${BLENDER_ADDONS_WIN}\\${ADDON_NAME}' -Force -Recurse -ErrorAction SilentlyContinue" 2>/dev/null || true
 fi
 
 # Create the symbolic link
 echo -e "${YELLOW}Creating symbolic link...${NC}"
-WSL_PATH="\\\\wsl.localhost\\Ubuntu\\home\\alessio\\repos\\blenderhelper\\src\\blenderhelper"
+WSL_PATH=$(wslpath -w "$SOURCE_DIR" | tr -d '\r')
 
-powershell.exe -Command "New-Item -ItemType SymbolicLink -Path '${BLENDER_ADDONS_WIN}\\blenderhelper' -Target '${WSL_PATH}'" > /dev/null
+powershell.exe -Command "New-Item -ItemType SymbolicLink -Path '${BLENDER_ADDONS_WIN}\\${ADDON_NAME}' -Target '${WSL_PATH}'" > /dev/null
 
 # Verify the link works
 echo -e "${YELLOW}Verifying symbolic link...${NC}"
-if powershell.exe -Command "Test-Path '${BLENDER_ADDONS_WIN}\\blenderhelper\\__init__.py'" | grep -q "True"; then
+if powershell.exe -Command "Test-Path '${BLENDER_ADDONS_WIN}\\${ADDON_NAME}\\__init__.py'" | grep -q "True"; then
     echo -e "${GREEN}✓ Symbolic link created successfully!${NC}"
     echo -e "${GREEN}✓ Blender addon is linked to: ${SOURCE_DIR}${NC}"
     echo ""
     echo -e "${YELLOW}Next steps:${NC}"
     echo "1. Open Blender ${BLENDER_VERSION}"
     echo "2. Go to Edit → Preferences → Add-ons"
-    echo "3. Search for 'blenderhelper'"
+    echo "3. Search for '${ADDON_NAME}'"
     echo "4. Enable the addon by checking the checkbox"
     echo ""
     echo -e "${GREEN}Any changes you make to files in ${SOURCE_DIR} will be immediately available in Blender!${NC}"

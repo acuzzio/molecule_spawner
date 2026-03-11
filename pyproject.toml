@@ -1,7 +1,7 @@
 [project]
-name = "blenderhelper"
+name = "molecule_spawner"
 version = "0.1.0"
-description = "A help for Blender"
+description = "Blender add-on for molecular structure visualization and spawning"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -12,32 +12,12 @@ dependencies = [
     "torch>=2.0.0",
 ]
 
-[project.optional-dependencies]
-dev = [
-    "jupyter>=1.0.0",
-    "ipykernel>=6.29.0",
-    "matplotlib>=3.8.0",
-    "pytest>=8.0.0",
-    "pytest-cov>=4.1.0",
-    "ruff>=0.3.0",
-]
-docs = [
-    "mkdocs>=1.5.0",
-    "mkdocs-material>=9.5.0",
-    "mkdocstrings[python]>=0.24.0",
-]
-
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/blenderhelper"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
-addopts = "-v --cov=blenderhelper --cov-report=term-missing"
+packages = ["src/molecule_spawner"]
 
 [tool.ruff]
 line-length = 100
@@ -47,10 +27,4 @@ target-version = "py313"
 select = ["E", "F", "I", "N", "W", "B", "Q"]
 ignore = [
     "N801",  # Blender uses ADDONNAME_OT_name convention for operators/panels
-]
-
-[dependency-groups]
-dev = [
-    "fake-bpy-module-latest>=20251003",
-    "pre-commit>=4.3.0",
 ]
